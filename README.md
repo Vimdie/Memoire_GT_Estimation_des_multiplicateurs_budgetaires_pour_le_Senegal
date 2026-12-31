@@ -4,8 +4,6 @@ Mémoire de Groupe de Travail (GT), réalisé par des élèves Ingénieurs Stati
 
 **Autrices :** Ndeye Ramatoulaye Ndoye FALL et Aïssatou Sega DIALLO
 
-**Échéance visée :** 15 janvier 2027
-
 ## Contexte
 
 La politique budgétaire (dépenses publiques et recettes fiscales) est l'un des principaux leviers de l'État pour soutenir l'activité. Au Sénégal, la question de son efficacité est particulièrement actuelle : l'audit de la Cour des comptes (février 2025, période 2019 à mars 2024) a fortement révisé à la hausse le déficit, qui passe pour 2023 de 4,90 % (selon le TOFE) à 12,30 % du PIB, ce qui réduit les marges de manœuvre budgétaires et impose la prudence sur les données antérieures. L'exploitation des hydrocarbures modifie aussi la dynamique de la croissance : au troisième trimestre 2026, le PIB progresse de 6,0 % en glissement annuel, et de 6,7 % hors hydrocarbures (ANSD).
