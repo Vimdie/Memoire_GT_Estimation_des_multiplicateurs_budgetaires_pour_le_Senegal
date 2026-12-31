@@ -1,0 +1,885 @@
+% =====================================================================
+%  MÉMOIRE : Estimation des multiplicateurs budgétaires pour le Sénégal
+%  VERSION EN UN SEUL FICHIER, ALLÉGÉE POUR OVERLEAF GRATUIT
+%  Overleaf : Menu > Compiler > pdfLaTeX ; Main document > ce fichier
+% =====================================================================
+\documentclass[12pt,a4paper,oneside]{report}
+
+% ...... Police de type Times New Roman ......
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{amsmath}
+\usepackage{mathptmx}                % texte et formules en Times
+\renewcommand{\ttdefault}{pcr}      % codes en Courier
+\usepackage[round,authoryear]{natbib}
+\usepackage[english,main=french]{babel}
+\frenchsetup{StandardLists=true}
+\addto\captionsfrench{\renewcommand{\listfigurename}{Liste des figures}}
+
+% ...... Mise en page ......
+\usepackage[left=2cm,right=2cm,top=2cm,bottom=2cm,
+            headheight=15pt]{geometry}
+\usepackage{setspace}
+\onehalfspacing                      % interligne 1,5
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{0.35em}
+\usepackage{indentfirst}
+\widowpenalty=10000 \clubpenalty=10000
+\emergencystretch=2em
+
+% ...... Couleurs ......
+\usepackage[table]{xcolor}
+\definecolor{navy}{HTML}{00357A}     % bleu principal
+\definecolor{bleumoyen}{HTML}{1F5AA6}
+\definecolor{navylight}{HTML}{E7EAF2}
+\definecolor{navypale}{HTML}{F4F6FA}
+\definecolor{graytext}{HTML}{444444}
+
+% ...... Graphiques, tableaux, listes ......
+\usepackage{graphicx}
+\graphicspath{{images/}{./}}
+\usepackage{eso-pic}
+\usepackage{array,booktabs,longtable,tabularx}
+\usepackage{placeins}              % \FloatBarrier : retient les tableaux à leur place
+\renewcommand{\arraystretch}{1.2}
+\usepackage{enumitem}
+\setlist{topsep=2pt,itemsep=2pt,parsep=0pt}
+\setlist[itemize]{leftmargin=2em,label=\textcolor{navy}{\textbullet}}
+\setlist[itemize,2]{label=\textcolor{bleumoyen}{-}}
+\setlist[enumerate]{leftmargin=2em}
+\usepackage[font=small,labelfont={bf,color=navy},labelsep=endash]{caption}
+
+% En-tête de tableau : fond bleu, texte blanc en gras
+\newcommand{\ligneentete}{\rowcolor{navy}}
+\newcommand{\tete}[1]{\textcolor{white}{\bfseries #1}}
+% Source sous un tableau ou une figure
+\newcommand{\source}[1]{\par\smallskip{\footnotesize\itshape Source : #1}}
+
+% ...... TITRES : 14 pt, gras ......
+\usepackage{titlesec}
+\newcommand{\policetitre}{\fontsize{14pt}{18pt}\selectfont\bfseries}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{3}
+\renewcommand{\thesubsubsection}{\alph{subsubsection})}
+
+% Alinéas des titres numérotés (modifiables ici)
+\newlength{\alineaSection}      \setlength{\alineaSection}{0.6cm}
+\newlength{\alineaSousSection}  \setlength{\alineaSousSection}{1.2cm}
+\newlength{\alineaSousSous}     \setlength{\alineaSousSous}{1.8cm}
+
+% Chapitre NUMÉROTÉ : à gauche, sans alinéa (niveau 1)
+\titleformat{\chapter}[hang]
+  {\policetitre\color{navy}\filright}
+  {\chaptertitlename~\thechapter\ :}{0.5em}{}
+  [{\color{navy}\titlerule[1.4pt]}]
+% Titre NON NUMÉROTÉ : centré
+\titleformat{name=\chapter,numberless}[block]
+  {\policetitre\color{navy}\filcenter}
+  {}{0pt}{\MakeUppercase}
+  [\vspace{2pt}{\color{navy}\titlerule[1.4pt]}]
+\titlespacing*{\chapter}{0pt}{-12pt}{22pt}
+
+% Niveaux 2, 3 et 4 : à gauche, avec alinéa croissant
+\titleformat{\section}[hang]
+  {\policetitre\color{navy}\filright}{\thesection}{0.6em}{}
+\titlespacing*{\section}{\alineaSection}{14pt plus 3pt}{6pt}
+\titleformat{\subsection}[hang]
+  {\policetitre\color{bleumoyen}\filright}{\thesubsection}{0.6em}{}
+\titlespacing*{\subsection}{\alineaSousSection}{11pt plus 2pt}{5pt}
+\titleformat{\subsubsection}[hang]
+  {\policetitre\color{graytext}\filright}{\thesubsubsection}{0.5em}{}
+\titlespacing*{\subsubsection}{\alineaSousSous}{9pt plus 2pt}{4pt}
+
+% Sections non numérotées éventuelles (\section*) : centrées
+\titleformat{name=\section,numberless}[block]
+  {\policetitre\color{navy}\filcenter}{}{0pt}{}
+\titleformat{name=\subsection,numberless}[block]
+  {\policetitre\color{bleumoyen}\filcenter}{}{0pt}{}
+
+% Titre non numéroté centré, hors table des matières (pages avant le sommaire)
+\newcommand{\titrehorssommaire}[1]{%
+  \cleardoublepage\phantomsection
+  \pdfbookmark[0]{#1}{hs-\thepage}%
+  \chapter*{#1}\markboth{#1}{#1}}
+
+% Titre non numéroté AJOUTÉ à la table des matières
+\newcommand{\chapitrelibre}[1]{%
+  \cleardoublepage\phantomsection
+  \chapter*{#1}%
+  \addcontentsline{toc}{chapter}{#1}%
+  \markboth{#1}{#1}}
+
+% ...... Table des matières, sommaire, listes ......
+\usepackage{titletoc}
+\contentsmargin{2em}
+\titlecontents{chapter}[0pt]{\addvspace{2pt}\bfseries\color{navy}}
+  {\chaptername~\thecontentslabel\ : }{}
+  {\titlerule*[0.6pc]{.}\contentspage}
+\dottedcontents{section}[1.6cm]{}{1.0cm}{0.6pc}
+\dottedcontents{subsection}[2.9cm]{}{1.2cm}{0.6pc}
+\dottedcontents{subsubsection}[3.7cm]{\itshape}{0.8cm}{0.6pc}
+\dottedcontents{figure}[1.4cm]{}{1.4cm}{0.6pc}
+\dottedcontents{table}[1.4cm]{}{1.4cm}{0.6pc}
+\usepackage{shorttoc}
+
+% ...... En-têtes et pieds de page ......
+\usepackage{fancyhdr}
+\newcommand{\styledepage}{%
+  \fancyhf{}%
+  \fancyhead[L]{\footnotesize\itshape\color{navy}\titrecourt}%
+  \fancyfoot[L]{\footnotesize\color{navy}\piedgauche}%
+  \fancyfoot[R]{\small\bfseries\color{navy}\thepage}%
+  \renewcommand{\headrulewidth}{0.8pt}%
+  \renewcommand{\headrule}{{\color{navy}\hrule height\headrulewidth}}%
+  \renewcommand{\footrulewidth}{0pt}}
+\pagestyle{fancy}\styledepage
+\fancypagestyle{plain}{\styledepage}
+
+% ...... Cadre de page optionnel ......
+\newif\ifcadrepages
+% \cadre{retrait horizontal}{retrait vertical}{épaisseur}
+\newcommand{\cadre}[3]{%
+  \AtPageLowerLeft{\color{navy}%
+    \put(\LenToUnit{#1},\LenToUnit{#2}){\rule{\dimexpr\paperwidth-#1-#1\relax}{#3}}%
+    \put(\LenToUnit{#1},\LenToUnit{\dimexpr\paperheight-#2\relax}){\rule{\dimexpr\paperwidth-#1-#1+#3\relax}{#3}}%
+    \put(\LenToUnit{#1},\LenToUnit{#2}){\rule{#3}{\dimexpr\paperheight-#2-#2\relax}}%
+    \put(\LenToUnit{\dimexpr\paperwidth-#1\relax},\LenToUnit{#2}){\rule{#3}{\dimexpr\paperheight-#2-#2\relax}}}}
+\AddToShipoutPictureBG{\ifcadrepages\cadre{1cm}{0.8cm}{1.6pt}\fi}
+
+% ...... Encadrés de consignes (aide à la rédaction) ......
+\usepackage{framed}
+\usepackage{comment}
+\newif\ifconsignes
+\newcommand{\appliquerconsignes}{%
+  \ifconsignes
+    \newenvironment{consigne}[1][À rédiger]{%
+      \def\FrameCommand{{\color{bleumoyen}\vrule width 3pt}%
+        \fboxsep=7pt\colorbox{navypale}}%
+      \MakeFramed{\advance\hsize-\width\FrameRestore}%
+      \small\setstretch{1.1}\noindent\textbf{\textcolor{navy}{##1.}}\ \ignorespaces}%
+     {\endMakeFramed}%
+  \else
+    \excludecomment{consigne}%
+  \fi}
+% Emplacement provisoire d'une figure
+\newcommand{\figureprovisoire}[1]{%
+  {\fboxsep=0pt\fcolorbox{navy}{navypale}{%
+    \parbox[c][5cm][c]{0.96\linewidth}{\centering\small\color{navy}#1}}}}
+
+% ...... Bibliographie intégrée (natbib, sans BibTeX ni biber) ......
+\newcommand{\parencite}[1]{\citep{#1}}
+\newcommand{\textcite}[1]{\citet{#1}}
+\renewcommand{\bibsection}{\chapitrelibre{Références bibliographiques}}
+\setlength{\bibsep}{0.6\baselineskip}
+\setlength{\bibhang}{1.25cm}
+
+% ...... Liens (à charger en dernier) ......
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{colorlinks=true,linkcolor=navy,citecolor=navy,urlcolor=bleumoyen}
+
+% =====================================================================
+%  INFORMATIONS DU MÉMOIRE : modifiez uniquement ce fichier
+% =====================================================================
+\newcommand{\theme}{Estimation des multiplicateurs budgétaires pour le Sénégal}
+\newcommand{\titrecourt}{Estimation des multiplicateurs budgétaires pour le Sénégal}
+
+% Autrices / auteurs (À COMPLÉTER)
+\newcommand{\auteurUn}{Prénom NOM}
+\newcommand{\auteurDeux}{Prénom NOM}
+\newcommand{\qualiteAuteurs}{Élèves Ingénieurs Statisticiens Économistes}
+
+% Encadreur (titres à faire confirmer par lui)
+\newcommand{\encadreur}{M. Aboubacry DIALLO}
+\newcommand{\qualiteEncadreur}{Économiste senior\\
+  Chef de la Division de la Planification générale}
+
+% Institutions (intitulés à vérifier auprès de l'école)
+\newcommand{\ministere}{Ministère de l'Économie, des Finances et du Plan}
+\newcommand{\typedocument}{Mémoire de recherche}
+\newcommand{\filiere}{Filière des Ingénieurs Statisticiens Économistes (ISE), 3\textsuperscript{e} année}
+\newcommand{\anneeacademique}{2026/2027}
+\newcommand{\datesoutenance}{Mois 2027}
+\newcommand{\piedgauche}{ISE3, ENSAE, \anneeacademique}
+
+% ...... Interrupteurs ......
+\consignestrue               % \consignesfalse : masque tous les encadrés d'aide
+\cadrepagesfalse             % \cadrepagestrue : cadre bleu sur toutes les pages
+\appliquerconsignes
+
+\begin{document}
+
+% ================= PAGES LIMINAIRES (i, ii, iii...) =================
+% =====================================================================
+%  PAGE DE GARDE
+% =====================================================================
+% Cherche l'image dans images/ puis à la racine (.png, .jpg, .jpeg, .pdf)
+\newif\ifimagetrouvee
+\newcommand{\essai}[2]{%
+  \ifimagetrouvee\else
+    \IfFileExists{#1}{\imagetrouveetrue
+      \includegraphics[height=#2,width=5cm,keepaspectratio]{#1}}{}%
+  \fi}
+\newcommand{\logo}[2]{%
+  \imagetrouveefalse
+  \essai{images/#1.png}{#2}\essai{#1.png}{#2}%
+  \essai{images/#1.jpg}{#2}\essai{#1.jpg}{#2}%
+  \essai{images/#1.jpeg}{#2}\essai{#1.jpeg}{#2}%
+  \essai{images/#1.pdf}{#2}\essai{#1.pdf}{#2}%
+  \ifimagetrouvee\else
+    \fbox{\parbox[c][#2][c]{3.8cm}{\centering\scriptsize\color{navy}\detokenize{#1}.png}}%
+  \fi}
+\newcommand{\separateur}{{\color{navy}\rule[0.5ex]{1.6cm}{0.5pt}\ $\ast$\,$\ast$\,$\ast$\ \rule[0.5ex]{1.6cm}{0.5pt}}}
+
+\begin{titlepage}
+\cadrepagesfalse % la page de garde a déjà son propre cadre
+\newgeometry{left=1.9cm,right=1.9cm,top=1.5cm,bottom=1.5cm}
+\AddToShipoutPictureBG*{\cadre{0.9cm}{0.8cm}{2.4pt}\cadre{1.1cm}{1cm}{0.7pt}}%
+\centering\singlespacing\setlength{\parskip}{0pt}
+
+{\fontsize{14}{17}\selectfont\bfseries\color{navy} RÉPUBLIQUE DU SÉNÉGAL\par}
+\smallskip
+{\itshape Un Peuple - Un But - Une Foi\par}
+\smallskip
+\logo{armoiries_senegal}{2.1cm}\par
+\smallskip
+\separateur\par
+\smallskip
+{\bfseries\color{navy}\ministere\par}
+\smallskip
+\separateur\par
+\medskip
+
+\begin{minipage}[t]{0.47\linewidth}\centering
+  \logo{logo_ansd}{2cm}\par\smallskip
+  {\small\bfseries Agence Nationale de la Statistique\\ et de la Démographie (ANSD)\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.51\linewidth}\centering
+  \logo{logo_ensae}{2cm}\par\smallskip
+  {\small\bfseries École Nationale de la Statistique et de\\ l'Analyse Économique Pierre Ndiaye (ENSAE)\par}
+\end{minipage}\par
+
+\vfill
+{\fontsize{14}{17}\selectfont\bfseries\color{navy}\MakeUppercase{\typedocument}\par}
+\smallskip
+{\itshape\filiere\par}
+\vfill
+
+{\bfseries\color{navy} THÈME\par}
+\smallskip
+{\setlength{\fboxsep}{3pt}%
+\colorbox{navy}{{\color{white}\setlength{\fboxrule}{0.8pt}\setlength{\fboxsep}{12pt}%
+\fbox{\parbox{\dimexpr\linewidth-32pt\relax}{\centering
+  \fontsize{19}{26}\selectfont\bfseries\color{white}\MakeUppercase{\theme}\par}}}}\par}
+
+\vfill
+\begin{minipage}[t]{0.47\linewidth}\centering
+  {\bfseries\color{navy}Rédigé par :\par}
+  \medskip
+  {\bfseries\auteurUn\par}
+  \smallskip
+  {\bfseries\auteurDeux\par}
+  \medskip
+  {\small\itshape\qualiteAuteurs\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.49\linewidth}\centering
+  {\bfseries\color{navy}Sous l'encadrement de :\par}
+  \medskip
+  {\bfseries\encadreur\par}
+  \medskip
+  {\small\itshape\qualiteEncadreur\par}
+\end{minipage}\par
+
+\vfill
+{\color{navy}\rule{0.35\linewidth}{1pt}\par}
+\smallskip
+{\bfseries\color{navy}\datesoutenance\par}
+{\small Année académique \anneeacademique\par}
+\end{titlepage}
+\restoregeometry
+
+\pagenumbering{roman}
+
+% ...... decharge ......
+\titrehorssommaire{Décharge}
+
+L'École Nationale de la Statistique et de l'Analyse Économique  Pierre Ndiaye (ENSAE) n'entend donner ni approbation ni improbation aux opinions émises dans ce mémoire. Ces opinions sont propres à leurs auteurs et n'engagent aucune des institutions auxquelles ceux-ci ou leur encadreur sont rattachés. Les auteurs assument seuls la responsabilité des erreurs et insuffisances qui pourraient subsister.
+
+\begin{consigne}[À vérifier]
+Si l'école impose une formule officielle de décharge, remplacez ce paragraphe par celle-ci.
+\end{consigne}
+
+% ...... remerciements ......
+\titrehorssommaire{Remerciements}
+
+\begin{consigne}
+Ordre habituel : notre encadreur, M.~Aboubacry DIALLO ; la direction et le corps enseignant de l'ENSAE ; les personnes et institutions ayant facilité l'accès aux données ; les camarades de promotion ; la famille.
+\end{consigne}
+
+Nous exprimons notre profonde gratitude à \dots
+
+% ...... avant_propos ......
+\titrehorssommaire{Avant-propos}
+
+L'École Nationale de la Statistique et de l'Analyse Économique Pierre Ndiaye (ENSAE) fait partie du réseau des écoles africaines de statistique, aux côtés notamment de l'ENSEA d'Abidjan, de l'ISSEA de Yaoundé et de l'ENEAM de Cotonou. Au cours de la troisième année du cycle des Ingénieurs Statisticiens Économistes, les élèves réalisent un travail de recherche encadré qui leur permet de mettre en pratique les outils théoriques et empiriques acquis pendant leur formation.
+
+C'est dans ce cadre que s'inscrit le présent mémoire, consacré à l'estimation des multiplicateurs budgétaires pour le Sénégal.
+
+\begin{consigne}[À vérifier]
+Ajustez ce texte à la présentation officielle du cursus pour votre promotion (intitulé de l'exercice, encadrement, objectifs pédagogiques).
+\end{consigne}
+
+
+% Sommaire court (chapitres et sections)
+{\setstretch{0.87}\small\shorttableofcontents{Sommaire}{1}}
+
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{Liste des tableaux}
+\listoftables
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{Liste des figures}
+\listoffigures
+
+% ...... sigles ......
+\chapitrelibre{Liste des sigles et abréviations}
+
+\begin{longtable}{@{}>{\leavevmode\bfseries\color{navy}}p{2.6cm}p{12cm}@{}}
+ADF    & Dickey-Fuller augmenté (\emph{Augmented Dickey-Fuller}) \\
+ANSD   & Agence Nationale de la Statistique et de la Démographie \\
+ARDL   & Modèle autorégressif à retards échelonnés \\
+BCEAO  & Banque Centrale des États de l'Afrique de l'Ouest \\
+DPEE   & Direction de la Prévision et des Études Économiques \\
+ENSAE  & École Nationale de la Statistique et de l'Analyse Économique \\
+FMI    & Fonds Monétaire International \\
+KPSS   & Test de Kwiatkowski, Phillips, Schmidt et Shin \\
+LP     & Projections locales (\emph{Local Projections}) \\
+NARDL  & Modèle ARDL non linéaire \\
+PIB    & Produit Intérieur Brut \\
+PP     & Test de Phillips-Perron \\
+SVAR   & Modèle vectoriel autorégressif structurel \\
+TOFE   & Tableau des Opérations Financières de l'État \\
+UEMOA  & Union Économique et Monétaire Ouest-Africaine \\
+VAR    & Modèle vectoriel autorégressif \\
+VECM   & Modèle vectoriel à correction d'erreur \\
+\end{longtable}
+
+% ...... resume ......
+\chapitrelibre{Résumé}
+
+\begin{consigne}
+200 à 300 mots, à rédiger en dernier : question de recherche, données (période, fréquence), méthodes (SVAR, ARDL, projections locales), principaux multiplicateurs avec leur incertitude, implications pour la politique budgétaire.
+\end{consigne}
+
+\bigskip
+\noindent\textbf{\textcolor{navy}{Mots-clés :}} multiplicateurs budgétaires ; politique budgétaire ; SVAR ; ARDL ; projections locales ; Sénégal.
+
+\medskip
+\noindent\textbf{\textcolor{navy}{Classification JEL :}} C32 ; E62 ; H50 ; O55.
+
+% ...... abstract ......
+\chapitrelibre{Abstract}
+
+\begin{otherlanguage}{english}
+\begin{consigne}[To be written]
+English version of the French summary: research question, data, methods, main results and policy implications.
+\end{consigne}
+
+\bigskip
+\noindent\textbf{\textcolor{navy}{Keywords:}} fiscal multipliers; fiscal policy; SVAR; ARDL; local projections; Senegal.
+
+\medskip
+\noindent\textbf{\textcolor{navy}{JEL classification:}} C32; E62; H50; O55.
+\end{otherlanguage}
+
+
+% ======================== CORPS DU MÉMOIRE ==========================
+\cleardoublepage
+\pagenumbering{arabic}
+
+% ...... 00_introduction ......
+\chapitrelibre{Introduction générale}
+
+\begin{consigne}[Contexte]
+Situation des finances publiques du Sénégal, consolidation budgétaire, révision des données de déficit et de dette (rapport de la Cour des comptes, février 2025), début de l'exploitation des hydrocarbures. Chaque chiffre doit être accompagné de sa source et de sa date.
+\end{consigne}
+
+\begin{consigne}[Problématique]
+L'effet d'une variation de la dépense ou des recettes publiques sur l'activité peut différer selon l'instrument et le contexte \parencite{ramey2019,ilzetzki2013}. Expliquez pourquoi cette incertitude est un enjeu pour le Sénégal.
+\end{consigne}
+
+\begin{consigne}[Question de recherche (proposition à valider avec l'encadreur)]
+Quels sont les effets dynamiques de la dépense courante, de l'investissement public et des recettes sur le PIB réel du Sénégal ?
+\end{consigne}
+
+\begin{consigne}[Suite de l'introduction]
+Dans cet ordre, sous forme de paragraphes : objectif général et objectifs spécifiques ; hypothèses de recherche ; intérêt et contribution ; démarche méthodologique ; annonce du plan en quatre chapitres.
+\end{consigne}
+
+% ...... 01_revue_litterature ......
+\chapter{Cadre conceptuel et revue de la littérature}
+\label{chap:revue}
+
+\begin{consigne}[Chapeau]
+Annoncez en quelques lignes l'objet et l'organisation du chapitre.
+\end{consigne}
+
+\section{Concepts, théories et canaux de transmission}
+\subsection{Concepts et mesure du multiplicateur budgétaire}
+\subsubsection{Définitions : impact, pic et multiplicateur cumulé}
+\subsubsection{Des élasticités aux multiplicateurs}
+\begin{consigne}
+Un coefficient entre variables en logarithmes se lit comme une élasticité. Pour obtenir un multiplicateur, il faut le diviser par le ratio $G/Y$ (c'est-à-dire le multiplier par $Y/G$).
+\end{consigne}
+\subsection{Débats théoriques}
+\subsubsection{L'approche keynésienne et le modèle de Mundell-Fleming}
+\subsubsection{Les approches néoclassique et néokeynésienne}
+\subsubsection{Équivalence ricardienne et effets non keynésiens}
+\subsection{Canaux de transmission de la politique budgétaire}
+\begin{consigne}
+Expliquez par quels mécanismes une variation de la dépense ou des recettes peut affecter le PIB : demande globale et revenu disponible ; offre de travail et capital public ; taux d'intérêt et investissement privé ; anticipations et soutenabilité de la dette ; importations. Indiquez pour chaque canal les conditions dans lesquelles il joue et sa pertinence pour le Sénégal, membre de l'UEMOA.
+\end{consigne}
+
+\section{Identification et taille du multiplicateur}
+\subsection{Stratégies d'identification des chocs budgétaires}
+\subsubsection{L'approche SVAR de Blanchard et Perotti}
+\begin{consigne}
+Partez de l'article fondateur \parencite{blanchard2002} et exposez les limites de l'identification.
+\end{consigne}
+\subsubsection{Restrictions de signe et approche narrative}
+\subsubsection{Projections locales et instruments externes}
+\begin{consigne}
+Voir \textcite{jorda2005} et, sur le lien entre VAR et projections locales, \textcite{plagborg2021}.
+\end{consigne}
+\subsection{Les déterminants de la taille du multiplicateur}
+\subsubsection{Caractéristiques structurelles des économies}
+\subsubsection{Position dans le cycle, endettement et financement}
+\subsubsection{Composition de la dépense et des recettes}
+
+\section{Travaux empiriques}
+\subsection{Évidence internationale}
+\subsection{Afrique subsaharienne et UEMOA}
+\begin{consigne}
+Voir notamment \textcite{abdellatif2026multipliers}.
+\end{consigne}
+\subsection{Le cas du Sénégal}
+\begin{consigne}
+Voir \textcite{diop2024} et \textcite{ka2025}. Vérifiez si les coefficients publiés sont des élasticités ou des multiplicateurs.
+\end{consigne}
+
+\section{Synthèse critique et positionnement de l'étude}
+\begin{table}[htbp]
+\centering\small
+\caption{Synthèse des travaux empiriques de référence}
+\label{tab:synthese}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.1cm}*{3}{>{\raggedright\arraybackslash}X}@{}}
+\ligneentete \tete{Étude} & \tete{Champ et période} & \tete{Méthode} & \tete{Principaux résultats} \\
+\dots & \dots & \dots & \dots \\
+\rowcolor{navypale}\dots & \dots & \dots & \dots \\
+\dots & \dots & \dots & \dots \\
+\bottomrule
+\end{tabularx}
+\source{les auteurs, à partir de la littérature citée.}
+\end{table}
+
+% ...... 02_donnees ......
+\chapter{Analyse descriptive du contexte économique et des finances publiques du Sénégal}
+\label{chap:contexte}
+
+\begin{consigne}[Chapeau]
+Précisez l'objectif de l'analyse : dégager les faits économiques et budgétaires utiles à la question de recherche et aux choix d'estimation. Annoncez l'organisation du chapitre.
+\end{consigne}
+
+\section{Sources, période et indicateurs retenus}
+\begin{consigne}
+Présentez brièvement les sources, la période, la fréquence et les indicateurs (taux de croissance, parts du PIB, moyennes, écarts-types). La définition des variables des modèles est donnée au chapitre 3.
+\end{consigne}
+
+\FloatBarrier
+\section{Croissance et activité économique}
+\begin{consigne}
+Étudiez la tendance, la volatilité et les épisodes marquants. Comparez des sous-périodes et justifiez leur découpage.
+\end{consigne}
+\begin{figure}[htbp]
+\centering
+\figureprovisoire{Graphique à insérer\\ (nom de fichier suggéré : \texttt{fig\_croissance.png})}
+\caption{Évolution de la croissance du PIB réel}
+\label{fig:croissance}
+\source{à préciser.}
+\end{figure}
+\begin{table}[htbp]
+\centering\small
+\caption{Croissance du PIB réel par sous-période (en \%)}
+\label{tab:croissance}
+\begin{tabularx}{\linewidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+\ligneentete \tete{Sous-période} & \tete{Moyenne} & \tete{Écart-type} & \tete{Min.} & \tete{Max.} \\
+\dots & & & & \\
+\rowcolor{navypale}\dots & & & & \\
+\dots & & & & \\
+\bottomrule
+\end{tabularx}
+\source{calculs des auteurs, données à préciser.}
+\end{table}
+
+\FloatBarrier
+\section{Dépenses publiques : niveau, évolution et composition}
+\begin{consigne}
+Analysez le niveau des dépenses et la part respective des dépenses courantes et de l'investissement public. Signalez les ruptures et les changements de définition.
+\end{consigne}
+\begin{figure}[htbp]
+\centering
+\figureprovisoire{Graphique à insérer\\ (nom de fichier suggéré : \texttt{fig\_depenses.png})}
+\caption{Dépenses publiques courantes et d'investissement (\% du PIB)}
+\label{fig:finances}
+\source{à préciser.}
+\end{figure}
+
+\FloatBarrier
+\section{Recettes, solde budgétaire et dette publique}
+\begin{consigne}
+Analysez la mobilisation des recettes, l'évolution du solde et celle de la dette. Précisez le champ de la dette et la version des données utilisées, avant ou après révision.
+\end{consigne}
+\begin{figure}[htbp]
+\centering
+\figureprovisoire{Graphique à insérer\\ (nom de fichier suggéré : \texttt{fig\_recettes.png})}
+\caption{Recettes publiques (\% du PIB)}
+\label{fig:recettes}
+\source{à préciser.}
+\end{figure}
+\begin{figure}[htbp]
+\centering
+\figureprovisoire{Graphique à insérer\\ (nom de fichier suggéré : \texttt{fig\_solde\_dette.png})}
+\caption{Solde budgétaire et dette publique (\% du PIB)}
+\label{fig:soldedette}
+\source{à préciser.}
+\end{figure}
+
+\FloatBarrier
+\section{Dynamique conjointe du PIB et des variables budgétaires}
+\begin{consigne}
+Comparez les évolutions du PIB réel, des dépenses et des recettes. Calculez les corrélations sur des taux de croissance ou des séries rendues stationnaires : entre séries en niveau ayant une tendance, elles peuvent être trompeuses. Une corrélation n'est ni un multiplicateur ni une preuve de causalité.
+\end{consigne}
+\begin{table}[htbp]
+\centering\small
+\caption{Matrice des corrélations (séries à préciser)}
+\label{tab:correlations}
+\begin{tabularx}{\linewidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+\ligneentete \tete{Variable} & \tete{PIB} & \tete{Dép. courantes} & \tete{Invest. public} & \tete{Recettes} \\
+PIB & 1 & & & \\
+\rowcolor{navypale}Dép. courantes & & 1 & & \\
+Invest. public & & & 1 & \\
+\rowcolor{navypale}Recettes & & & & 1 \\
+\bottomrule
+\end{tabularx}
+\source{calculs des auteurs.}
+\end{table}
+
+\FloatBarrier
+\section{Contraintes et faits stylisés}
+\subsection{Contraintes économiques et budgétaires}
+\begin{consigne}
+Pistes à documenter avec des sources datées : marge de manœuvre budgétaire et service de la dette ; conditions de financement ; mobilisation des recettes ; rigidité des dépenses ; cadre de convergence de l'UEMOA ; dépendance aux importations et exposition aux chocs extérieurs. Ne retenez que les contraintes que vos données et vos sources permettent d'établir.
+\end{consigne}
+\subsection{Faits stylisés et implications pour l'estimation}
+\begin{consigne}
+Terminez par quelques constats clairs et, pour chacun, son implication : choix des variables, période, ruptures à prendre en compte. Ils annoncent la méthodologie.
+\end{consigne}
+
+% ...... 03_methodologie ......
+\chapter{Données et méthodologie d'estimation}
+\label{chap:methodo}
+
+\begin{consigne}[Chapeau]
+Annoncez les données, les variables et la stratégie d'ensemble, puis le rôle de chaque méthode. Le modèle ARDL décrit des relations de court et de long terme ; à lui seul, il n'identifie pas un choc budgétaire exogène.
+\end{consigne}
+
+\section{Données et choix des variables}
+\subsection{Choix et définition des variables}
+\begin{consigne}
+Justifiez chaque variable par la question de recherche, la théorie et la littérature. Précisez la période, la fréquence, la mesure retenue (niveau, logarithme ou ratio) et les variables de contrôle éventuelles. Limitez leur nombre en fonction de la longueur des séries.
+\end{consigne}
+\begin{table}[htbp]
+\centering\small
+\caption{Variables de l'étude (à confirmer)}
+\label{tab:variables}
+\begin{tabularx}{\linewidth}{@{}p{1.8cm}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}p{4.6cm}@{}}
+\ligneentete \tete{Notation} & \tete{Variable} & \tete{Source envisagée} \\
+$y_t$ & PIB réel & ANSD \\
+\rowcolor{navypale}$g^{c}_t$ & Dépenses courantes réelles & TOFE (DPEE, ministère) \\
+$g^{k}_t$ & Investissement public réel & TOFE (DPEE, ministère) \\
+\rowcolor{navypale}$\tau_t$ & Recettes fiscales réelles & TOFE (DPEE, ministère) \\
+\bottomrule
+\end{tabularx}
+\source{les auteurs.}
+\end{table}
+
+\subsection{Fréquence, déflatage et désaisonnalisation}
+\subsection{Révisions statistiques et ruptures structurelles}
+\begin{consigne}
+Documentez la version (millésime) de chaque série : base 2021 des comptes nationaux et révision des données de finances publiques. Discutez aussi la dévaluation de 1994, la Covid-19 et le début de la production d'hydrocarbures.
+\end{consigne}
+
+\section{Statistiques descriptives des variables des modèles}
+\begin{consigne}
+Décrivez uniquement les variables telles qu'elles entrent dans les modèles (logarithmes, ratios ou différences). L'analyse économique figure au chapitre~\ref{chap:contexte}.
+\end{consigne}
+\begin{table}[htbp]
+\centering\small
+\caption{Statistiques descriptives des variables transformées}
+\label{tab:statdesc}
+\begin{tabularx}{\linewidth}{@{}l*{5}{>{\centering\arraybackslash}X}@{}}
+\ligneentete \tete{Variable} & \tete{Obs.} & \tete{Moyenne} & \tete{Écart-type} & \tete{Min.} & \tete{Max.} \\
+$y_t$ & & & & & \\
+\rowcolor{navypale}$g^{c}_t$ & & & & & \\
+$g^{k}_t$ & & & & & \\
+\rowcolor{navypale}$\tau_t$ & & & & & \\
+\bottomrule
+\end{tabularx}
+\source{calculs des auteurs.}
+\end{table}
+
+\FloatBarrier
+\section{Stationnarité et cointégration}
+\subsection{Tests de stationnarité}
+\subsubsection{Tests ADF, de Phillips-Perron et KPSS}
+\begin{consigne}
+Précisez les hypothèses nulles (racine unitaire pour ADF et PP ; stationnarité pour KPSS), les termes déterministes et le choix des retards.
+\end{consigne}
+\subsubsection{Racine unitaire avec rupture structurelle}
+\subsection{Tests de cointégration}
+\subsubsection{Approche de Johansen}
+\subsubsection{Test aux bornes de Pesaran, Shin et Smith}
+
+\section{Modèles VAR et SVAR}
+\subsection{Forme réduite et sélection des retards}
+Soit $X_t$ le vecteur des variables endogènes. Le VAR($p$) en forme réduite s'écrit :
+\begin{equation}
+X_t = c + \sum_{i=1}^{p} A_i X_{t-i} + \Phi D_t + u_t ,
+\label{eq:var}
+\end{equation}
+où $D_t$ regroupe les termes déterministes additionnels (tendance, indicatrices) et $u_t$ les innovations.
+
+\subsection{Identification des chocs structurels}
+Dans la version à trois variables inspirée de \textcite{blanchard2002} (dépense $g$, recettes nettes $\tau$, production $y$), les innovations vérifient :
+\begin{align}
+u^{\tau}_t &= a_1\, u^{y}_t + a_2\, e^{g}_t + e^{\tau}_t , \\
+u^{g}_t    &= b_1\, u^{y}_t + b_2\, e^{\tau}_t + e^{g}_t , \\
+u^{y}_t    &= c_1\, u^{\tau}_t + c_2\, u^{g}_t + e^{y}_t .
+\end{align}
+\begin{consigne}[Point d'attention]
+La calibration de $a_1$ et $b_1$ repose à l'origine sur des données trimestrielles et sur les délais de réaction de la politique budgétaire. Avec des données annuelles, cette hypothèse est bien moins crédible : justifiez la fréquence et l'identification retenues. Fixez aussi $a_2 = 0$ ou $b_2 = 0$ (ordre des chocs budgétaires), puis précisez l'extension à $g^{c}$ et $g^{k}$.
+\end{consigne}
+\subsection{Réponses impulsionnelles et décomposition de la variance}
+
+\section{Modèle ARDL}
+\subsection{Forme à correction d'erreur}
+\begin{equation}
+\Delta y_t = \alpha + \rho\, y_{t-1} + \theta' x_{t-1}
+ + \sum_{i=1}^{p-1} \phi_i \Delta y_{t-i}
+ + \sum_{j=0}^{q-1} \beta_j' \Delta x_{t-j} + \delta' D_t + \varepsilon_t .
+\label{eq:ardl}
+\end{equation}
+Le test $F$ aux bornes porte sur $H_0 : \rho = 0$ et $\theta = 0$. Si une relation de long terme est établie, ses coefficients sont donnés par $-\theta/\rho$.
+\subsection{Extension asymétrique (NARDL), le cas échéant}
+
+\section{Projections locales}
+\subsection{Spécification pour chaque horizon}
+Pour chaque horizon $h = 0, 1, \dots, H$ :
+\begin{equation}
+\frac{Y_{t+h}-Y_{t-1}}{Y_{t-1}} = \alpha_h + \beta_h\, \mathit{choc}_t
+  + \gamma_h' z_{t-1} + \varepsilon_{t+h} .
+\label{eq:lp}
+\end{equation}
+\subsection{Multiplicateur cumulé par variables instrumentales}
+\begin{equation}
+\sum_{j=0}^{h} \frac{Y_{t+j}-Y_{t-1}}{Y_{t-1}} = \mu_h + m_h
+  \sum_{j=0}^{h} \frac{G_{t+j}-G_{t-1}}{Y_{t-1}}
+  + \lambda_h' z_{t-1} + \omega_{t+h} ,
+\label{eq:lpiv}
+\end{equation}
+où le terme de dépense cumulée est instrumenté par le choc identifié ; $m_h$ est le multiplicateur cumulé à l'horizon $h$.
+
+\section{Calcul des multiplicateurs et diagnostics}
+\subsection{Multiplicateur cumulé}
+À partir de réponses exprimées en niveaux, le multiplicateur cumulé à l'horizon $H$ est :
+\begin{equation}
+M(H) = \frac{\sum_{h=0}^{H} \Delta Y_{t+h}}{\sum_{h=0}^{H} \Delta G_{t+h}} .
+\label{eq:multiplicateur}
+\end{equation}
+Si les réponses sont estimées en logarithmes, le rapport des réponses cumulées doit être multiplié par un ratio $Y/G$ dont le mode de calcul est précisé.
+
+\subsection{Diagnostics des résidus et stabilité}
+\subsection{Spécifications alternatives}
+\begin{consigne}
+Exemples : PIB hors hydrocarbures, sous-périodes, données avant et après révision, autres retards, indicatrices de rupture.
+\end{consigne}
+
+\section{Logiciels utilisés}
+\begin{consigne}
+Indiquez les versions de Stata, EViews et R, ainsi que les commandes et les packages réellement utilisés.
+\end{consigne}
+
+% ...... 04_resultats ......
+\chapter{Résultats et discussion}
+\label{chap:resultats}
+
+\begin{consigne}[Chapeau]
+Annoncez l'ordre de présentation des résultats.
+\end{consigne}
+
+\section{Résultats des tests préliminaires}
+\subsection{Stationnarité}
+\begin{table}[htbp]
+\centering\small
+\caption{Résultats des tests de racine unitaire}
+\label{tab:racine}
+\begin{tabularx}{\linewidth}{@{}l*{4}{>{\centering\arraybackslash}X}@{}}
+\ligneentete \tete{Variable} & \tete{ADF} & \tete{PP} & \tete{KPSS} & \tete{Ordre d'intégration} \\
+$y_t$ & & & & \\
+\rowcolor{navypale}$g^{c}_t$ & & & & \\
+$g^{k}_t$ & & & & \\
+\rowcolor{navypale}$\tau_t$ & & & & \\
+\bottomrule
+\end{tabularx}
+\source{calculs des auteurs.}
+\end{table}
+\subsection{Cointégration}
+
+\section{Résultats du modèle SVAR}
+\subsection{Réponses aux chocs de dépenses et de recettes}
+\begin{figure}[htbp]
+\centering
+\figureprovisoire{Réponses impulsionnelles à insérer\\ (nom de fichier suggéré : \texttt{fig\_irf\_svar.png})}
+\caption{Réponses du PIB réel aux chocs budgétaires (SVAR)}
+\label{fig:irfsvar}
+\source{estimations des auteurs.}
+\end{figure}
+\subsection{Multiplicateurs estimés}
+
+\section{Résultats du modèle ARDL}
+\subsection{Relation de long terme}
+\subsection{Dynamique de court terme}
+
+\section{Résultats des projections locales}
+
+\section{Comparaison et robustesse}
+\subsection{Comparaison des méthodes et des instruments}
+\begin{table}[htbp]
+\centering\small
+\caption{Multiplicateurs cumulés selon l'instrument et la méthode}
+\label{tab:comparaison}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{5.4cm}*{4}{>{\centering\arraybackslash}X}@{}}
+\ligneentete \tete{Instrument et méthode} & \tete{Impact} & \tete{1 an} & \tete{3 ans} & \tete{5 ans} \\
+Dépense courante, SVAR & & & & \\
+\rowcolor{navypale}Dépense courante, LP & & & & \\
+Investissement public, SVAR & & & & \\
+\rowcolor{navypale}Investissement public, LP & & & & \\
+Recettes, SVAR & & & & \\
+\rowcolor{navypale}Recettes, LP & & & & \\
+\bottomrule
+\end{tabularx}
+\source{estimations des auteurs ; intervalles de confiance à reporter.}
+\end{table}
+\begin{consigne}
+Les coefficients de long terme de l'ARDL ne sont pas directement comparables à des réponses à un choc identifié : présentez-les séparément.
+\end{consigne}
+\subsection{Tests de robustesse}
+
+\section{Interprétation, implications et limites}
+\subsection{Interprétation et confrontation avec la littérature}
+\subsection{Implications pour la politique budgétaire du Sénégal}
+\subsection{Limites de l'étude}
+
+% ...... 05_conclusion ......
+\chapitrelibre{Conclusion générale}
+
+\begin{consigne}
+Sans nouvelle référence ni nouveau résultat : rappel de la question et de la démarche ; réponses à la question, avec leur degré d'incertitude ; recommandations de politique économique proportionnées aux résultats ; limites ; perspectives de recherche.
+\end{consigne}
+
+
+% =========================== FIN ====================================
+\cleardoublepage
+% Pour ajouter une référence : copiez un \bibitem, changez la clé,
+% classez par ordre alphabétique, puis citez avec \parencite{cle} ou \textcite{cle}.
+\begin{thebibliography}{99}
+
+\bibitem[Abdel-Latif et~al.(2026)]{abdellatif2026multipliers}
+Abdel-Latif, H., Bechchani, K., David, A. et Lemaire, T. (2026).
+The Fiscal Multipliers Narrative of Sub-Saharan Africa.
+\emph{IMF Working Paper} 26/12, Fonds Monétaire International.
+\url{https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026012-source-pdf.pdf}
+
+\bibitem[Blanchard et Perotti(2002)]{blanchard2002}
+Blanchard, O. et Perotti, R. (2002).
+An Empirical Characterization of the Dynamic Effects of Changes in Government Spending and Taxes on Output.
+\emph{Quarterly Journal of Economics}, 117(4), 1329-1368.
+
+\bibitem[Diop et~al.(2024)]{diop2024}
+Diop, M., Traore, A. et Diaw, A. (2024).
+Fiscal Consolidation and Economic Growth: The Case of Senegal.
+\emph{Theoretical Economics Letters}, 14(6), 2568-2588.
+\url{https://doi.org/10.4236/tel.2024.146128}
+
+\bibitem[Ilzetzki et~al.(2013)]{ilzetzki2013}
+Ilzetzki, E., Mendoza, E. G. et Végh, C. A. (2013).
+How Big (Small?) Are Fiscal Multipliers?
+\emph{Journal of Monetary Economics}, 60(2), 239-254.
+
+\bibitem[Jordà(2005)]{jorda2005}
+Jordà, Ò. (2005).
+Estimation and Inference of Impulse Responses by Local Projections.
+\emph{American Economic Review}, 95(1), 161-182.
+
+\bibitem[Ka(2025)]{ka2025}
+Ka, E. H. M. (2025).
+Politique budgétaire et croissance économique au Sénégal : l'approche VAR structurel. Zenodo.
+\url{https://doi.org/10.5281/zenodo.15742416}
+
+\bibitem[Plagborg-M{\o}ller et Wolf(2021)]{plagborg2021}
+Plagborg-M{\o}ller, M. et Wolf, C. K. (2021).
+Local Projections and VARs Estimate the Same Impulse Responses.
+\emph{Econometrica}, 89(2), 955-980.
+
+\bibitem[Ramey(2019)]{ramey2019}
+Ramey, V. A. (2019).
+Ten Years after the Financial Crisis: What Have We Learned from the Renaissance in Fiscal Research?
+\emph{Journal of Economic Perspectives}, 33(2), 89-114.
+
+\end{thebibliography}
+
+% ...... 06_annexes ......
+\chapitrelibre{Annexes}
+
+% Les annexes sont numérotées A.1, A.2, ...
+\setcounter{section}{0}
+\renewcommand{\thesection}{A.\arabic{section}}
+\renewcommand{\theHsection}{annexe.\arabic{section}}
+\setcounter{table}{0}  \renewcommand{\thetable}{A.\arabic{table}}
+\setcounter{figure}{0} \renewcommand{\thefigure}{A.\arabic{figure}}
+\renewcommand{\theHtable}{annexe.\arabic{table}}
+\renewcommand{\theHfigure}{annexe.\arabic{figure}}
+
+\section{Données et sources détaillées}
+
+\section{Résultats complémentaires des tests}
+
+\section{Codes de réplication}
+\subsection{Code R}
+\begin{verbatim}
+# Collez ici le code R (ou : votre code R)
+\end{verbatim}
+\subsection{Code Stata}
+\begin{verbatim}
+* Collez ici le do-file Stata
+\end{verbatim}
+\subsection{Programme EViews}
+\begin{verbatim}
+' Collez ici le programme EViews
+\end{verbatim}
+
+
+\cleardoublepage
+\phantomsection\addcontentsline{toc}{chapter}{Table des matières}
+{\setstretch{1.15}\tableofcontents}
+
+\end{document}
