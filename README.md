@@ -1,6 +1,6 @@
-# Effet de la politique budgétaire sur la croissance au Sénégal : estimation du multiplicateur budgétaire
+# Estimation des multiplicateurs budgétaires pour le Sénégal
 
-Mémoire de Groupe de Travail (GT), formation d'Ingénieur Statisticien Économiste (ISE).
+Mémoire de Groupe de Travail (GT), réalisé par des élèves Ingénieurs Statisticiens Économistes (ISE) en fin de formation à l'ENSAE Pierre Ndiaye.
 
 **Autrices :** Ndeye Ramatoulaye Ndoye FALL et Aïssatou Sega DIALLO
 
@@ -14,7 +14,7 @@ Dans ce contexte, il importe de mesurer ce que rapporte à l'économie un franc 
 
 ## Question de recherche
 
-Quel est l'effet des dépenses publiques et des recettes fiscales sur la croissance du PIB réel au Sénégal, et quelle est la valeur du multiplicateur budgétaire ?
+Quel est l'effet des dépenses publiques et des recettes fiscales sur la croissance du PIB réel au Sénégal, et quelle est la valeur des multiplicateurs budgétaires ?
 
 ## Objectifs
 
