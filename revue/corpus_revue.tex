@@ -1,0 +1,400 @@
+% Compiler avec pdfLaTeX
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{lmodern,microtype,amsmath,amssymb}
+\usepackage[margin=1cm]{geometry}
+\usepackage{array,longtable,booktabs,needspace}
+\usepackage[table]{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,urlcolor=blue!60!black]{hyperref}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.6em}
+\setlength{\emergencystretch}{3em}
+
+\title{Multiplicateurs budgétaires au Sénégal :\\ corpus pour la revue de littérature}
+\author{}
+\date{29 novembre 2026}
+
+\begin{document}
+\maketitle
+\tableofcontents
+\newpage
+\needspace{10\baselineskip}
+\section*{Synthèse}
+\addcontentsline{toc}{section}{Synthèse}
+
+Il n'existe pas « un » multiplicateur : sa taille dépend de l'instrument budgétaire, de la méthode et de la structure de l'économie. Cette recherche, non exhaustive, a repéré peu d'études consacrées au Sénégal. C'est l'espace de votre mémoire.
+
+\begin{itemize}
+\item \textbf{Pays en développement :} les effets estimés sont souvent faibles, et la composition de la dépense compte.
+\item \textbf{Afrique subsaharienne :} les résultats varient fortement selon l'identification des chocs.
+\item \textbf{Sénégal :} les deux études consultées utilisent des données annuelles. La révision récente des finances publiques oblige à documenter la version des séries utilisées.
+\end{itemize}
+
+\textbf{Niveau de vérification} (colonne « Vérif. » des tableaux) :
+
+\begin{itemize}
+\item \textbf{A} : page ou document ouvert pendant la recherche (lecture automatisée, parfois partielle).
+\item \textbf{B} : seul un extrait ou un résumé a été vu dans les résultats de recherche.
+\item \textbf{C} : référence ajoutée de mémoire, non revérifiée. Contrôlez auteurs, année, revue et pages avant de la citer.
+\end{itemize}
+
+Avant toute citation dans le mémoire, lisez le texte original, quel que soit son niveau.
+
+\needspace{10\baselineskip}
+\section*{1. Fondements théoriques}
+\addcontentsline{toc}{section}{1. Fondements théoriques}
+
+La théorie ne tranche ni la taille ni parfois le signe du multiplicateur. La question est donc empirique. Pour le Sénégal, deux points méritent une discussion : l'ancrage fixe du franc CFA et l'ouverture commerciale.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.375\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.485\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Référence} & \textbf{Idée à mobiliser} & \textbf{Vérif.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Keynes (1936), Théorie générale & Multiplicateur de la demande & C \\ \addlinespace
+Haavelmo (1945), Econometrica & Multiplicateur du budget équilibré & C \\ \addlinespace
+Fleming (1962) ; Mundell (1963) & En change fixe avec mobilité des capitaux, la politique budgétaire est plus efficace & C \\ \addlinespace
+Barro (1974), JPE & Équivalence ricardienne : l'endettement anticipe l'impôt futur & C \\ \addlinespace
+Barro (1990), JPE & Dépense publique productive et croissance endogène & C \\ \addlinespace
+Aschauer (1989), JME & Productivité du capital public & C \\ \addlinespace
+Giavazzi et Pagano (1990), NBER Macro Annual & Possibles effets non keynésiens des consolidations & C \\ \addlinespace
+Baxter et King (1993), AER & Multiplicateurs dans un modèle néoclassique & C \\ \addlinespace
+Galí, López-Salido et Vallés (2007), JEEA & Ménages contraints et hausse de la consommation & C \\ \addlinespace
+Christiano, Eichenbaum et Rebelo (2011), JPE ; Woodford (2011), AEJ Macro & Rôle de la réaction de la politique monétaire & C \\ \addlinespace
+\end{longtable}}
+
+\textbf{Définition à poser dès la revue.} Le multiplicateur cumulé à l'horizon H rapporte la somme des variations du PIB à la somme des variations de l'instrument, dans la même unité :
+
+\[
+M_H = \frac{\sum_{h=0}^{H} \Delta Y_{t+h}}{\sum_{h=0}^{H} \Delta G_{t+h}}
+\]
+
+Si les variables sont en logarithmes, le coefficient estimé est une élasticité. Il faut la diviser par le ratio G/Y pour obtenir un multiplicateur. Cette conversion à un ratio moyen est elle-même sensible à la période retenue (voir Ramey et Zubairy, 2018 ; point à vérifier).
+
+\needspace{10\baselineskip}
+\section*{2. Méthodes d'estimation}
+\addcontentsline{toc}{section}{2. Méthodes d'estimation}
+
+Le cœur du problème est l'identification : isoler une décision budgétaire de la réaction automatique du budget à la conjoncture.
+
+\needspace{10\baselineskip}
+\subsection*{Identification des chocs}
+\addcontentsline{toc}{subsection}{Identification des chocs}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.421\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.439\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Référence} & \textbf{Apport} & \textbf{Vérif.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Sims (1980), Econometrica & Fondement des modèles VAR & C \\ \addlinespace
+Blanchard et Perotti (2002), QJE & SVAR avec délais de réaction et élasticités fiscales & B \\ \addlinespace
+Mountford et Uhlig (2009), J. Applied Econometrics & Restrictions de signe & B \\ \addlinespace
+Ramey (2011), QJE & Approche narrative et anticipation des chocs & B \\ \addlinespace
+Auerbach et Gorodnichenko (2012), AEJ Policy & Multiplicateurs selon la phase du cycle & B \\ \addlinespace
+Caldara et Kamps (2017), REStud & Sensibilité des résultats à l'identification & C \\ \addlinespace
+Kilian et Lütkepohl (2017), Cambridge UP & Manuel de référence sur les SVAR & C \\ \addlinespace
+\end{longtable}}
+
+\needspace{10\baselineskip}
+\subsection*{Projections locales}
+\addcontentsline{toc}{subsection}{Projections locales}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.380\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.480\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Référence} & \textbf{Apport} & \textbf{Vérif.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Jordà (2005), AER & Réponses impulsionnelles estimées horizon par horizon & B \\ \addlinespace
+\href{https://econweb.ucsd.edu/\%7Evramey/research/Ramey_Zubairy_JPE_published.pdf}{Ramey et Zubairy (2018), JPE} & Multiplicateurs cumulés et dépendance à l'état & B \\ \addlinespace
+Plagborg-Møller et Wolf (2021), Econometrica & En population, VAR et projections locales estiment les mêmes réponses sous des conditions générales & B \\ \addlinespace
+\href{https://www.frbsf.org/wp-content/uploads/wp2024-24.pdf}{Jordà et Taylor (2024), Fed de San Francisco} & Guide pratique et limites & B \\ \addlinespace
+\href{https://www.nber.org/system/files/chapters/c15140/c15140.pdf}{Montiel Olea, Plagborg-Møller, Qian et Wolf (2025), NBER} & Comment choisir entre VAR et projections locales & B \\ \addlinespace
+\end{longtable}}
+
+\needspace{10\baselineskip}
+\subsection*{Stationnarité, cointégration, ARDL}
+\addcontentsline{toc}{subsection}{Stationnarité, cointégration, ARDL}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.502\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.358\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Référence} & \textbf{Usage dans le mémoire} & \textbf{Vérif.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Dickey et Fuller (1979), JASA ; Phillips et Perron (1988), Biometrika & Tests ADF et PP & C \\ \addlinespace
+Kwiatkowski et al. (1992), J. Econometrics & Test KPSS, hypothèse nulle de stationnarité & C \\ \addlinespace
+Zivot et Andrews (1992), JBES & Racine unitaire avec rupture endogène & C \\ \addlinespace
+Engle et Granger (1987), Econometrica ; Johansen (1991), Econometrica & Cointégration & C \\ \addlinespace
+Pesaran, Shin et Smith (2001), J. Applied Econometrics & ARDL et test aux bornes & C \\ \addlinespace
+Narayan (2005), Applied Economics & Valeurs critiques pour petits échantillons & C \\ \addlinespace
+Shin, Yu et Greenwood-Nimmo (2014), chapitre d'ouvrage & NARDL : effets asymétriques & C \\ \addlinespace
+\end{longtable}}
+
+\textbf{Points de vigilance pour votre protocole :}
+
+\begin{itemize}
+\item Les délais de décision de Blanchard et Perotti sont plus crédibles en données trimestrielles. En annuel, justifiez l'identification (voir Born et Müller, 2012, JMCB ; vérif. C).
+\item L'ARDL admet des variables I(0) et I(1), mais aucune I(2).
+\item Ruptures à tester : dévaluation de 1994, Covid-19, démarrage des hydrocarbures.
+\item Les petits échantillons imposent un VAR parcimonieux et des intervalles de confiance affichés.
+\end{itemize}
+
+\needspace{10\baselineskip}
+\section*{3. Évidence internationale et pays en développement}
+\addcontentsline{toc}{section}{3. Évidence internationale et pays en développement}
+
+Le niveau de développement, le régime de change, l'ouverture, la dette et l'informalité font varier les multiplicateurs.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.334\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.526\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Référence} & \textbf{Résultat ou intérêt} & \textbf{Vérif.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{https://www.nber.org/papers/W16479}{Ilzetzki, Mendoza et Végh (2013), JME 60(2)} & 44 pays, données trimestrielles. Effet de la consommation publique plus faible en développement, plus fort en change fixe, plus faible en économie ouverte, négatif en cas de dette élevée & B \\ \addlinespace
+Kraay (2014), AEJ Macro 6(4) & Identification par les prêts des créanciers officiels aux pays en développement & B \\ \addlinespace
+\href{https://www.imf.org/en/publications/tnm/issues/2016/12/31/fiscal-multipliers-size-determinants-and-use-in-macroeconomic-projections-41784}{Batini, Eyraud, Forni et Weber (2014), note technique du FMI} & Déterminants et conduite à tenir quand les données manquent (liste des auteurs à vérifier) & B \\ \addlinespace
+\href{https://www.imf.org/en/Publications/WP/Issues/2020/01/17/Exploring-the-Output-Effect-of-Fiscal-Policy-Shocks-in-Low-Income-Countries-48939}{Honda, Miyamoto et Taniguchi (2020), FMI WP/20/12} & Projections locales. Effets plus faibles dans les pays à faible revenu ; plus forts en récession, en change fixe ou avec de meilleures institutions & B \\ \addlinespace
+\href{https://www.bostonfed.org/-/media/Documents/Workingpapers/PDF/2019/wp1903.pdf}{Sheremirov et Spirovska (2019), Fed de Boston 19-3} & 129 pays, chocs de dépenses militaires : multiplicateur à un an de 0,75 à 0,85 & B \\ \addlinespace
+\href{https://www.imf.org/external/pubs/ft/wp/2015/wp15286.pdf}{Shen, Yang et Zanna (2015), FMI WP/15/286} & Modèle pour pays à faible revenu : efficience de l'investissement et biais domestique (auteurs à vérifier) & B \\ \addlinespace
+\href{https://www.researchgate.net/publication/360866094_Fiscal_Multipliers_and_Informality}{Colombo, Furceri, Pizzuto et Tirelli, Fiscal Multipliers and Informality} & 141 pays : plus l'informalité est forte, plus le multiplicateur est faible (auteurs à vérifier) & B \\ \addlinespace
+\href{https://imf.org/-/media/Files/Publications/WP/2017/wp1763.ashx}{David (2017), FMI WP/17/63} & Exemple d'étude sur un seul pays (Paraguay) par projections locales & B \\ \addlinespace
+\href{https://www.adb.org/sites/default/files/publication/726471/ewp-638-fiscal-multipliers-asian-countries.pdf}{Banque asiatique de développement (2021), WP 638} & 9 pays d'Asie : multiplicateurs des impôts entre -0,41 et -0,62 & B \\ \addlinespace
+\href{https://documents1.worldbank.org/curated/en/099531408202540298/pdf/IDU-a5f01ba5-930b-4fc2-a7b5-682525a74825.pdf}{Banque mondiale, PRWP 11193} & Pays riches en ressources ; utile depuis le démarrage des hydrocarbures & B \\ \addlinespace
+Ramey (2019), Journal of Economic Perspectives & Bilan : multiplicateur de dépense de court terme souvent entre 0,6 et 1,5, surtout pour les économies avancées & B \\ \addlinespace
+Gechert (2015), Oxford Economic Papers ; Gechert et Rannenberg (2018), J. Economic Surveys & Méta-analyses & C \\ \addlinespace
+\end{longtable}}
+
+\needspace{10\baselineskip}
+\subsection*{Les quatre PDF que vous avez fournis}
+\addcontentsline{toc}{subsection}{Les quatre PDF que vous avez fournis}
+
+Ils servent surtout à expliquer pourquoi le multiplicateur varie. Aucun de leurs résultats consultés n'est une estimation pour le Sénégal. « A » signifie ici une lecture partielle.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.268\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.389\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.204\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{PDF fourni (clé BibTeX)} & \textbf{Apport} & \textbf{Version publiée (vérif. B)} & \textbf{Vérif.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Warmedinger, Checherita-Westphal et Hernández de Cos (2015), \texttt{warmedinger2015} & Revue des multiplicateurs selon l'état de l'économie et lien avec la dette (zone euro) & Le PDF est l'article de revue & A \\ \addlinespace
+Brinca, Holter, Krusell et Malafry (2015), \texttt{brinca2015wp} & VAR multi-pays et modèle : inégalités de patrimoine et contraintes de crédit ; calibrage sur des pays de l'OCDE & \href{https://econpapers.repec.org/RePEc:eee:moneco:v:77:y:2016:i:c:p:53-69}{JME 77, 2016}, \texttt{brinca2016} & A \\ \addlinespace
+Michaillat (2012), \texttt{michaillat2012wp} & Modèle où l'emploi public réduit davantage le chômage en récession ; ce n'est pas un multiplicateur du PIB & \href{https://researchonline.lse.ac.uk/id/eprint/50247}{Nouveau titre, AEJ Macro 6(1), 2014}, \texttt{michaillat2014} & A \\ \addlinespace
+Anderson, Inoue et Rossi (2015), \texttt{anderson2015wp} & Données de ménages des États-Unis : les réponses aux chocs diffèrent selon le revenu et l'âge & \href{https://econpapers.repec.org/RePEc:wly:jmoncb:v:48:y:2016:i:8:p:1877-1888}{JMCB 48(8), 2016}, \texttt{anderson2016} & A \\ \addlinespace
+\end{longtable}}
+
+\needspace{10\baselineskip}
+\section*{4. Afrique subsaharienne, UEMOA et zone franc}
+\addcontentsline{toc}{section}{4. Afrique subsaharienne, UEMOA et zone franc}
+
+L'étude la plus utile pour vous est celle d'Abdel-Latif et al. (2026) : son échantillon inclut le Sénégal.
+
+\href{https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026012-source-pdf.pdf}{Elle couvre 14 pays sur 1990–2024}, avec une identification narrative et des projections locales. Les résultats sont des moyennes de panel, pas des estimations propres au Sénégal.
+
+\begin{itemize}
+\item Une consolidation de 1 \% du PIB réduit la production d'environ 0,54 \% après deux ans.
+\item Les baisses de dépenses la réduisent d'environ 1,2 \%. Les hausses d'impôts donnent -0,47 \%, non significatif. Le texte n'est pas cohérent sur l'horizon de cette comparaison (deux ou trois ans).
+\item Avec une aide au développement faible, la contraction atteint environ 2,5 \% après deux ans.
+\item Six épisodes concernent le Sénégal : 1995, 1996, 2002, 2013, 2014 et 2018.
+\end{itemize}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.350\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.510\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Référence} & \textbf{Résultat ou intérêt} & \textbf{Vérif.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{https://www.imf.org/-/media/files/publications/wp/2026/english/wpiea2026012-source-pdf.pdf}{Abdel-Latif et al. (2026), FMI WP/26/12} & Voir ci-dessus & A \\ \addlinespace
+\href{https://econpapers.repec.org/RePEc:imf:imfwpa:2026/011}{Abdel-Latif et al. (2026), FMI WP/26/11} & Base narrative des consolidations en Afrique subsaharienne, 1990–2024 & B \\ \addlinespace
+\href{https://www.imf.org/en/Publications/WP/Issues/2017/12/15/The-Impact-of-Fiscal-Consolidations-on-Growth-in-Sub-Saharan-Africa-45483}{Arizala et al. (2017), FMI WP/17/281} & 1990–2016 : multiplicateurs un peu plus faibles qu'ailleurs ; couper l'investissement public pèse davantage & B \\ \addlinespace
+\href{https://ideas.repec.org/a/eee/ecolet/v240y2024ics0165176524002544.html}{Fiscal multipliers in low-income sub-Saharan African countries (2024), Economics Letters 240} & Article à récupérer ; auteurs non relevés & B \\ \addlinespace
+\href{https://ideas.repec.org/a/bla/worlde/v46y2023i8p2335-2360.html}{Fiscal multipliers and structural economic characteristics (2023), The World Economy 46(8)} & Rôle des structures économiques ; auteurs non relevés & B \\ \addlinespace
+\href{https://www.beac.int/wp-content/uploads/2016/10/Beac_Working_Paper_07-17.pdf}{BEAC, Working Paper 07-17} & CEMAC, projections locales : multiplicateurs faibles et positifs (0,08 à l'impact), plus grands en récession ; titre et auteurs à relever & B \\ \addlinespace
+\href{https://www.bceao.int/sites/default/files/2017-12/L_impact_des_politiques_monetaire_et_budgetaire_sur_la_croissance_economique_dans_les_pays_de_l_UEMOA_Kone_S-_NIS_no_509_de_decembre_2000-.pdf}{Koné (2000), BCEAO} & Politiques monétaire et budgétaire dans l'UEMOA (sauf Guinée-Bissau), modèle à correction d'erreur & B \\ \addlinespace
+\href{https://www.ajefi.ma/wp-content/uploads/2025/05/02_AJEFI_2_diatta.pdf}{Diatta et coauteurs, AJEFI (2025)} & Politique budgétaire et croissance dans l'UEMOA, 2000–2023 ; le site n'a pas permis l'ouverture ; auteurs à vérifier & B \\ \addlinespace
+\end{longtable}}
+
+Les autres résultats de panel cités par le papier de 2026 sont à lire à la source. Il rapporte par exemple des multiplicateurs de dépense inférieurs à 0,1 chez Woldu et Kano (2023).
+
+\needspace{10\baselineskip}
+\section*{5. Sénégal : études et contexte}
+\addcontentsline{toc}{section}{5. Sénégal : études et contexte}
+
+Les deux études consultées donnent des repères, mais elles ne closent pas la question.
+
+\needspace{10\baselineskip}
+\subsection*{Diop, Traore et Diaw (2024)}
+\addcontentsline{toc}{subsection}{Diop, Traore et Diaw (2024)}
+
+\href{https://www.scirp.org/journal/paperinformation?paperid=138485}{Cet article de Theoretical Economics Letters 14(6)} utilise des données annuelles 1961–2021 et un modèle dynamique d'ajustement partiel. La page n'a été lue qu'en partie.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.750\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Coefficient rapporté} & \textbf{Court terme} & \textbf{Long terme} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+Dépense publique totale & 0,46 & 1,91 \\ \addlinespace
+Consommation publique & 0,04 & 0,08 \\ \addlinespace
+Dépense en capital & 0,62 & 1,26 \\ \addlinespace
+\end{longtable}}
+
+\textbf{Lecture critique :} les variables sont en logarithmes. Ces « multiplicateurs » sont donc des élasticités. Ne les comparez pas directement à des multiplicateurs en francs CFA. Examinez aussi le traitement de la stationnarité et de l'endogénéité.
+
+\needspace{10\baselineskip}
+\subsection*{Ka (2025)}
+\addcontentsline{toc}{subsection}{Ka (2025)}
+
+\href{https://zenodo.org/records/15742416}{Ce document déposé sur Zenodo} estime un SVAR à quatre variables sur données annuelles 2000–2023. Les recettes ont un effet négatif sur la croissance et les dépenses un effet positif. La page consultée ne précise pas l'identification. L'auteur signale les limites du petit échantillon. Un dépôt Zenodo ne garantit pas une évaluation par les pairs.
+
+\needspace{10\baselineskip}
+\subsection*{À récupérer}
+\addcontentsline{toc}{subsection}{À récupérer}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.436\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.424\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Document} & \textbf{Intérêt} & \textbf{Vérif.} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{https://revues.imist.ma/index.php/REK/article/view/19524}{Dépenses publiques d'infrastructures et croissance au Sénégal : une approche NARDL} & Asymétrie validée seulement à long terme ; auteurs et année à relever & B \\ \addlinespace
+\href{https://dge.finances.bj/publications/download/analyse-comparee-de-limpact-sur-leconomie-des-depenses-courantes-du-gouvernement-et-des-investissements-publics-une-analyse-par-un-modele-dequilibre-general-calculable-megc}{DPEE (2019), Document d'étude n° 42, Structure des investissements publics au Sénégal} & Vu seulement comme citation dans une étude béninoise ; demander l'original & B \\ \addlinespace
+\href{https://documents1.worldbank.org/curated/en/678771468305072125/pdf/32479010french.pdf}{Banque mondiale, rapport 32479-SN} & Efficacité de l'investissement public au Sénégal & B \\ \addlinespace
+\href{https://ideas.repec.org/f/pdi390.html}{Diagne et Diop (2007), impact des infrastructures publiques} & Titre complet à relever & B \\ \addlinespace
+\href{https://www.imf.org/-/media/files/publications/cr/2023/english/1senea2023002.pdf}{FMI, rapport pays 23/250} & Stratégie de consolidation avant la révision des données & B \\ \addlinespace
+\href{https://www.imf.org/external/pubs/ft/scr/2015/cr1515.pdf}{FMI, rapport pays 15/15, Selected Issues} & Composition des finances publiques et PSE & B \\ \addlinespace
+\end{longtable}}
+
+\needspace{10\baselineskip}
+\subsection*{La révision des finances publiques}
+\addcontentsline{toc}{subsection}{La révision des finances publiques}
+
+Ce point conditionne la crédibilité de vos estimations. Les chiffres ci-dessous viennent d'extraits (vérif. B) ; citez le rapport de la Cour des comptes lui-même.
+
+\begin{itemize}
+\item En février 2025, la Cour des comptes a \href{https://theconversation.com/crise-de-la-dette-senegalaise-une-boussole-pour-sorienter-274339}{estimé le déficit sous-évalué de 5,6 points de PIB par an sur 2019–2023}.
+\item Pour fin 2023, elle \href{https://www.financialafrik.com/2026/06/19/senegal-dette-cachee-dette-non-declaree-dette-odieuse-que-faut-il-retenir/}{situe la dette à 99,67 \% du PIB, contre 74,4 \% auparavant}. Les ratios publiés ensuite varient avec le périmètre et la base du PIB.
+\item Le \href{https://budget.sec.gouv.sn/telecharger-le-document/68f01b00-bd10-4026-9d81-4e590a2a028a/telechargement}{Rapport économique et financier annexé à la LFI 2026} indique un déficit de 13,4 \% du PIB en 2024 et prévoyait 7,8 \% en 2025.
+\end{itemize}
+
+\begin{itemize}
+\item[$\square$] Pour chaque série, savoir si les dépenses hors circuit budgétaire sont réintégrées, et sur quelles années.
+\end{itemize}
+
+\needspace{10\baselineskip}
+\section*{6. Sources de données}
+\addcontentsline{toc}{section}{6. Sources de données}
+
+La fréquence et la cohérence des séries décideront des méthodes possibles.
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.206\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.376\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.388\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Source} & \textbf{Séries à chercher} & \textbf{Remarque} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+\href{https://www.ansd.sn/}{ANSD} & PIB et demande, annuels et trimestriels ; prix & Nouvelle base 2021. Une rétropolation 2014–2020 est annoncée, datée du 22 septembre 2026 \\ \addlinespace
+DPEE, ministère chargé des finances & TOFE, recettes, dépenses courantes et en capital & Demander la fréquence trimestrielle et les séries révisées \\ \addlinespace
+BCEAO & Longues séries macroéconomiques et monétaires & Source des données 1961–2021 de Diop et al. \\ \addlinespace
+\href{https://budget.sec.gouv.sn/}{Direction du budget} & Lois de finances, programmation pluriannuelle, rapports d'exécution & Utile pour l'approche narrative \\ \addlinespace
+FMI (WEO, rapports pays) & Comparaisons et prévisions & Les erreurs de prévision peuvent servir à identifier des chocs \\ \addlinespace
+Banque mondiale (WDI) & Ouverture, termes de l'échange, séries annuelles & Variables de contrôle \\ \addlinespace
+\end{longtable}}
+
+La \href{https://www.ansd.sn/sites/default/files/2024-03/Note\%20T4\%202023.pdf}{note de l'ANSD sur les comptes trimestriels} du 4e trimestre 2023 utilisait l'année de référence 2014. Ne raccordez pas les deux bases sans méthode documentée. La disponibilité d'un TOFE trimestriel long reste à confirmer.
+
+\needspace{10\baselineskip}
+\section*{7. Positionnement, plan de revue et lecture}
+\addcontentsline{toc}{section}{7. Positionnement, plan de revue et lecture}
+
+\textbf{Question proposée :} quels sont les effets dynamiques de la dépense courante, de l'investissement public et des recettes sur le PIB réel du Sénégal ?
+
+Contributions possibles, à confirmer après une recherche plus complète :
+
+\begin{enumerate}
+\item Distinguer les instruments budgétaires.
+\item Calculer de vrais multiplicateurs cumulés, avec leurs intervalles de confiance.
+\item Confronter SVAR, ARDL et projections locales, en précisant ce que chacun identifie. L'ARDL seul n'identifie pas un choc exogène.
+\item Traiter les ruptures et comparer les résultats avant et après révision des données, si les deux versions existent.
+\item Mesurer l'effet sur le PIB hors hydrocarbures en test de robustesse.
+\end{enumerate}
+
+\needspace{10\baselineskip}
+\subsection*{Plan proposé pour la revue}
+\addcontentsline{toc}{subsection}{Plan proposé pour la revue}
+
+\begin{enumerate}
+\item Concepts et mesure du multiplicateur
+\item Débats théoriques
+\item Stratégies d'identification
+\item Déterminants de la taille du multiplicateur
+\item Évidence en Afrique, dans l'UEMOA et au Sénégal
+\item Synthèse critique, limites et positionnement
+\end{enumerate}
+
+\needspace{10\baselineskip}
+\subsection*{Ordre de lecture et répartition à deux}
+\addcontentsline{toc}{subsection}{Ordre de lecture et répartition à deux}
+
+{\small
+\begin{longtable}{>{\raggedright\arraybackslash}p{\dimexpr 0.110\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.413\linewidth-2\tabcolsep\relax}>{\raggedright\arraybackslash}p{\dimexpr 0.447\linewidth-2\tabcolsep\relax}}
+\toprule
+\textbf{Priorité} & \textbf{Personne 1 : théorie et résultats} & \textbf{Personne 2 : méthodes et données} \\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+1 & Batini et al. (2014) & Blanchard et Perotti (2002) \\ \addlinespace
+2 & Ilzetzki et al. (2013) & Ramey et Zubairy (2018) \\ \addlinespace
+3 & Honda et al. (2020) & Jordà et Taylor (2024) \\ \addlinespace
+4 & Abdel-Latif et al. (2026) & Pesaran et al. (2001) \\ \addlinespace
+5 & Diop et al. (2024) & Ka (2025) et notes de l'ANSD \\ \addlinespace
+\end{longtable}}
+
+\needspace{10\baselineskip}
+\subsection*{Grille de lecture par article}
+\addcontentsline{toc}{subsection}{Grille de lecture par article}
+
+Pays et période ; fréquence ; variables et transformations ; identification ; méthode ; multiplicateur et horizon ; limites ; utilité pour votre mémoire.
+
+\needspace{10\baselineskip}
+\subsection*{Limites de ce corpus et suite}
+\addcontentsline{toc}{subsection}{Limites de ce corpus et suite}
+
+\begin{itemize}
+\item Cette première recherche n'est pas une revue systématique : aucune base payante n'a été interrogée.
+\end{itemize}
+
+\begin{itemize}
+\item[$\square$] Chercher les mémoires et thèses de l'UCAD, de l'UGB et de l'ENSAE de Dakar.
+\item[$\square$] Chercher les études récentes de la DPEE, de la DGPPE et de la BCEAO.
+\item[$\square$] Demander à l'encadreur les études internes diffusables et l'accès aux séries.
+\item[$\square$] Vérifier toutes les références notées B ou C avant citation.
+\end{itemize}
+
+\end{document}
